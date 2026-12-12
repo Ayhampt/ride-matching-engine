@@ -1,9 +1,14 @@
-import { registerUser, loginUser } from "../services/auth.service.js";
+import {
+  registerUser,
+  loginUser,
+  refreshAccessToken,
+} from "../services/auth.service.js";
 import {
   accessTokenOptions,
   refreshTokenOptions,
 } from "../config/cookie.config.js";
 import logger from "../config/logger.config.js";
+
 
 export async function registerUserHandler(req, res) {
   const user = await registerUser(req.body);
@@ -26,5 +31,21 @@ export async function loginUserHandler(req, res) {
     .json({
       message: "User logged in successfully",
       user,
+    });
+}
+
+export async function refreshAccessTokenHandler(req, res) {
+  const incomingRefreshToken = req.cookies.refreshToken;
+  
+  if (!incomingRefreshToken) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+  const { accessToken} =
+    await refreshAccessToken(incomingRefreshToken);
+  res
+    .cookie("accessToken", accessToken, accessTokenOptions)
+    .status(200)
+    .json({
+      message: "Access token refreshed successfully",
     });
 }

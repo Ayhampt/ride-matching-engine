@@ -12,3 +12,7 @@ export async function getUserByEmail(email) {
 export async function storeRefreshToken(userId, token) {
   await User.findByIdAndUpdate(userId, { refreshToken: token });
 }
+
+export async function getUserByRefreshToken(token) {
+  return User.findOne({ refreshToken: token });
+}
