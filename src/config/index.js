@@ -16,10 +16,14 @@ export const dbConfig = {
 }
 
 export const jwtConfig = {
-  SECRET: process.env.JWT_SECRET,
-  REFRESH_SECRET: process.env.JWT_REFRESH_SECRET,
-  ACCESS_EXPIRES_IN: process.env.JWT_ACCESS_EXPIRES_IN || process.env.JWT_EXPIRES_IN || "15m",
-  REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
+  ACCESS_TOKEN_SECRET: process.env.ACCESS_TOKEN_SECRET,
+  REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
+  ACCESS_EXPIRES_IN: process.env.ACCESS_TOKEN_EXPIRES_IN || "15m",
+  REFRESH_EXPIRES_IN: process.env.REFRESH_TOKEN_EXPIRES_IN || "7d",
   ISSUER: process.env.JWT_ISSUER || "uber-backend",
   AUDIENCE: process.env.JWT_AUDIENCE || "uber-clients",
+};
+
+export const cookieConfig = {
+  NODE_ENV : process.env.NODE_ENV || "development",
 };

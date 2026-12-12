@@ -5,11 +5,13 @@ import {
 } from "./src/middlewares/error.middleware.js";
 import { attachCorrelationId } from "./src/middlewares/correlation.middleware.js";
 import { v1Router } from "./src/routes/v1/index.router.js";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 app.use(attachCorrelationId);
 app.use("/api/v1", v1Router);

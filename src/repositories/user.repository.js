@@ -9,5 +9,6 @@ export async function getUserByEmail(email) {
   return User.findOne({ email }).select("+password");
 }
 
-
-
+export async function storeRefreshToken(userId, token) {
+  await User.findByIdAndUpdate(userId, { refreshToken: token });
+}
