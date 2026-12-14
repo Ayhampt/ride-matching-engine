@@ -38,7 +38,8 @@ const bookingSchema = new mongoose.Schema({
   },
   feedback: String,
   Rating: Number,
+  distance : Number
 });
 
 const Booking = mongoose.model("Booking", bookingSchema);
-module.exports = Booking;
+export default Booking;

@@ -1,23 +1,26 @@
+import { jwtConfig } from "../config/index.js";
 import jwt from "jsonwebtoken";
-import { NotFoundError } from "../utils/error/app.error.js";
+import { getUserById } from "../repositories/user.repository.js";
 
-export function requireAuth(req, res, next) {
-  const header = req.headers.authorization;
-  if (!header || !header.startsWith("Bearer ")) {
-    return res.status(401).json({ message: "Unauthorized" });
-  }
+export const requireAuth = async (req, res, next) => {
+  const token = req.header("Authorization")?.replace("Bearer ", "");
 
-  const token = header.split(" ")[1];
+  if (!token) return res.status(401).send("Access Denied");
+
   try {
-    const decoded = jwt.verify(token, jwtConfig.ACCESS_TOKEN_SECRET);
+    const verified = jwt.verify(token, jwtConfig.ACCESS_TOKEN_SECRET);
+    const user = await getUserById(verified.id);
+    if (!user) {
+      return res.status(401).json({
+        message: "User not found",
+      });
+    }
 
-    req.user = {
-      id: decoded.id,
-      role: decoded.role,
-    };
+    req.user = user;
+
     next();
   } catch (error) {
-    return new NotFoundError("Invalid or expired token");
-
+    console.error(error);
+    res.status(400).send("Invalid Token");
   }
-}
+};

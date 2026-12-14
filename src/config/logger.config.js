@@ -5,18 +5,10 @@ import DailyRotateFile from "winston-daily-rotate-file";
 const logger = winston.createLogger({
   format: winston.format.combine(
     winston.format.timestamp({ format: "MM-DD-YYYY HH:mm:ss" }), // how the timestamp should be formatted
-    winston.format.json(), // Format the log message as JSON
-    // define a cutom print
-    winston.format.printf(({ level, message, timestamp, ...data }) => {
-      const output = {
-        level,
-        message,
-        timestamp,
-        correlationId: getCorrelationId(),
-        data,
-      };
-      return JSON.stringify(output);
-    }),
+    winston.format.printf(
+      ({ level, message, timestamp }) =>
+        `${timestamp} [${level}] [${getCorrelationId() ?? "system"}] ${message}`,
+    ),
   ),
   transports: [
     new winston.transports.Console(),

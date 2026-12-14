@@ -20,3 +20,7 @@ export async function getUserByRefreshToken(token) {
 export async function getUserByRefreshTokenAndSetToNull (refreshToken) {
   return User.findOneAndUpdate(refreshToken,{refreshToken:null})
 }
+
+export async function getUserById(userId) {
+  return User.findById(userId);
+}
