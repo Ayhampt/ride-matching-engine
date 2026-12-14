@@ -16,3 +16,7 @@ export async function storeRefreshToken(userId, token) {
 export async function getUserByRefreshToken(token) {
   return User.findOne({ refreshToken: token });
 }
+
+export async function getUserByRefreshTokenAndSetToNull (refreshToken) {
+  return User.findOneAndUpdate(refreshToken,{refreshToken:null})
+}

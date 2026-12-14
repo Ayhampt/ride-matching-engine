@@ -2,6 +2,7 @@ import {
   createUser,
   getUserByEmail,
   getUserByRefreshToken,
+  getUserByRefreshTokenAndSetToNull,
   storeRefreshToken,
 } from "../repositories/user.repository.js";
 import {
@@ -57,4 +58,12 @@ export async function refreshAccessToken(refreshToken) {
   }
   const accessToken = generateAccessToken(user);
   return { accessToken };
+}
+
+export async function logoutUser(refreshToken) {
+  try {
+    await getUserByRefreshTokenAndSetToNull(refreshToken);
+  } catch (error) {
+    throw new InternalServerError("error in logging out now at service layer");
+  }
 }
