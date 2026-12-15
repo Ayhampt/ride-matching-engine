@@ -6,10 +6,14 @@ export async function createBookingHandler(req, res) {
     const { source, destination } = req.body;
     //create a booking > persist a booking object in mongodb
     const booking  = await createBookingService({ source, destination, passengerId: req.user.id });
-    logger.info(`Booking created successfully with ID: ${booking._id}`);
+
     //find the nearby driver >> using redis
 
     // notify the nearby driver about the booking >> using redis pub/sub
+    res.source(201).json({
+      message: "Booking created successfully",
+      booking,
+    });
   } catch (error) {
     logger.error("Error creating booking:", error);
   }

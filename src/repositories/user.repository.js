@@ -24,3 +24,7 @@ export async function getUserByRefreshTokenAndSetToNull (refreshToken) {
 export async function getUserById(userId) {
   return User.findById(userId);
 }
+
+export async function updateLocation(driverId, location) {
+  return User.findByIdAndUpdate(driverId, { location }, { new: true });
+}

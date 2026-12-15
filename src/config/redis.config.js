@@ -1,5 +1,4 @@
 import Redis from "ioredis";
-import logger from "./logger.config.js";
 
 const redisConfig = {
   host: process.env.REDIS_HOST || "localhost",
