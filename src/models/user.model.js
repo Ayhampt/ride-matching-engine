@@ -27,6 +27,7 @@ const userSchema = new Schema({
   role: {
     type: String,
     enum: ["driver", "passenger"],
+    required: true,
   },
   location: {
     type: {

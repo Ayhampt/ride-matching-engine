@@ -1,6 +1,10 @@
 import { jwtConfig } from "../config/index.js";
 import jwt from "jsonwebtoken";
 import { getUserById } from "../repositories/user.repository.js";
+import {
+  ForbiddenError,
+  UnauthorizedError,
+} from "../utils/error/app.error.js";
 
 export const requireAuth = async (req, res, next) => {
   const token = req.header("Authorization")?.replace("Bearer ", "");
@@ -23,4 +27,16 @@ export const requireAuth = async (req, res, next) => {
     console.error(error);
     res.status(400).send("Invalid Token");
   }
+};
+
+export const requireRole = (...allowedRoles) => (req, res, next) => {
+  if (!req.user) {
+    return next(new UnauthorizedError("Authentication required"));
+  }
+
+  if (!allowedRoles.includes(req.user.role)) {
+    return next(new ForbiddenError("Insufficient permissions"));
+  }
+
+  return next();
 };

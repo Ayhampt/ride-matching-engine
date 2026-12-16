@@ -1,19 +1,22 @@
 import { updateLocationService } from "../services/driver.service.js";
+import { BadRequestError } from "../utils/error/app.error.js";
 
 export async function updateLocationHandler(req, res) {
-  try {
-    const { latitude, longitude } = req.body;
-    if (typeof latitude != "number" || typeof longitude != "number") {
-      throw new Error("Latitude and longitude must be numbers");
-    }
-    const driverId = req.user.id;
-
-    // Update the driver's location in the database
-    await updateLocationService(driverId, latitude, longitude);
-
-    res.status(200).json({ message: "Location updated successfully" });
-  } catch (error) {
-    console.error("Error updating location:", error);
-    res.status(500).json({ message: "Internal server error" });
+  const { latitude, longitude } = req.body ?? {};
+  if (
+    typeof latitude !== "number" ||
+    !Number.isFinite(latitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    typeof longitude !== "number" ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    throw new BadRequestError("Valid latitude and longitude are required");
   }
+
+  await updateLocationService(req.user.id, latitude, longitude);
+
+  return res.status(200).json({ message: "Location updated successfully" });
 }
