@@ -7,7 +7,9 @@ import {
 } from "../utils/error/app.error.js";
 
 export const requireAuth = async (req, res, next) => {
-  const token = req.header("Authorization")?.replace("Bearer ", "");
+  const token =
+    req.header("Authorization")?.replace("Bearer ", "") ||
+    req.cookies?.accessToken;
 
   if (!token) return res.status(401).send("Access Denied");
 

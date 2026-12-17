@@ -66,6 +66,15 @@ class locationService {
     );
     return nearbyDrivers;
   }
+
+  async isDriverNotified(bookingId, driverId) {
+    return (
+      (await redis.sismember(
+        `notifiedDrivers:${bookingId}`,
+        driverId.toString(),
+      )) === 1
+    );
+  }
 }
 
 export default new locationService();

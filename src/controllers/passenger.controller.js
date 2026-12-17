@@ -32,6 +32,7 @@ export async function createBookingHandler(req, res) {
   };
 
   try {
+    await locationService.storeNotifiedDrivers(booking._id, driversIds);
     const notificationResponse = await axios.post(
       "http://localhost:3001/api/notify-drivers",
       {
@@ -40,7 +41,6 @@ export async function createBookingHandler(req, res) {
         driverIds: driversIds,
       },
     );
-    await locationService.storeNotifiedDrivers(booking._id, driversIds);
     console.log("Notification sent successfully", notificationResponse.data);
     return res.status(201).json({
       message: "Booking created successfully",
