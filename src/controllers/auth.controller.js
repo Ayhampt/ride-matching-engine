@@ -24,13 +24,21 @@ export async function loginUserHandler(req, res) {
   const { user, accessToken, refreshToken } = await loginUser(email, password);
   logger.info(`User logged in successfully: ${user.email}`);
 
+  const publicUser = {
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    location: user.location,
+  };
+
   return res
     .cookie("accessToken", accessToken, accessTokenOptions)
     .cookie("refreshToken", refreshToken, refreshTokenOptions)
     .status(200)
     .json({
       message: "User logged in successfully",
-      user,
+      user: publicUser,
     });
 }
 

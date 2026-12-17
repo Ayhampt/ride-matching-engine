@@ -28,11 +28,11 @@ export async function registerUser(userData) {
 export async function loginUser(email, password) {
   const user = await getUserByEmail(email);
   if (!user) {
-    throw new Error("User not found");
+    throw new UnauthorizedError("Invalid email or password");
   }
   const isPasswordValid = await user.comparePassword(password);
   if (!isPasswordValid) {
-    throw new Error("Invalid password");
+    throw new UnauthorizedError("Invalid email or password");
   }
 
   const accessToken = generateAccessToken(user);
